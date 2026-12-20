@@ -1,46 +1,133 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Plant Protector</title>
 <style>
-body {
-font-family: Arial;
-background: #e8f5e9;
-text-align: center;
-padding: 30px;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#edf5ef;
+ color:#183d2b;
 }
-.card {
-background: white;
-padding: 25px;
-border-radius: 15px;
-max-width: 450px;
-margin: auto;
+header{
+ background:#14532d;
+ color:white;
+ padding:25px;
+ text-align:center;
 }
-h1 {color: green;}
-button {
-background: green;
-color: white;
-padding: 12px 25px;
-border: none;
-border-radius: 8px;
+header h1{margin:0}
+.container{
+ max-width:950px;
+ margin:25px auto;
+ padding:15px;
 }
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;
+}
+.card{
+ background:white;
+ padding:23px;
+ border-radius:16px;
+ box-shadow:0 3px 12px #0001;
+}
+.value{
+ font-size:30px;
+ font-weight:bold;
+ color:#16834b;
+}
+button{
+ border:0;
+ padding:13px 20px;
+ border-radius:9px;
+ background:#16834b;
+ color:white;
+ cursor:pointer;
+ margin:5px;
+}
+button.off{background:#64748b}
+.status{font-weight:bold;color:#16834b}
+footer{text-align:center;padding:20px;color:#557}
 </style>
 </head>
 <body>
-<div class="card">
+
+<header>
 <h1>🌱 Smart Plant Protector</h1>
-<h3>Smart Irrigation Dashboard</h3>
-<p>Soil Moisture: <span id="moisture">30%</span></p>
-<p>Temperature: 28°C</p>
-<p>Status: <span id="status">Soil is Dry</span></p>
-<button onclick="water()">Water Plant 💧</button>
+<p>IoT Based Smart Irrigation & Plant Monitoring</p>
+</header>
+
+<div class="container">
+<h2>Plant Monitoring Dashboard</h2>
+
+<div class="grid">
+<div class="card">
+<h3>💧 Soil Moisture</h3>
+<div class="value" id="moisture">30%</div>
+<p>Demo sensor reading</p>
 </div>
+
+<div class="card">
+<h3>🌡️ Temperature</h3>
+<div class="value">28°C</div>
+<p>Sample reading</p>
+</div>
+
+<div class="card">
+<h3>🌿 Plant Condition</h3>
+<div class="value" id="plant">Dry</div>
+<p>Based on demo moisture</p>
+</div>
+
+<div class="card">
+<h3>⚡ Water Pump</h3>
+<div class="value" id="pump">OFF</div>
+<p id="pumpStatus">Pump is inactive</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:20px;text-align:center">
+<h2>Control Panel</h2>
+<button onclick="water()">💧 Water Plant</button>
+<button class="off" onclick="reset()">Reset Demo</button>
+<p class="status" id="message">System Ready</p>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h3>📊 System Information</h3>
+<p>Project: Smart Plant Protector</p>
+<p>Technology: IoT + Soil Moisture Sensor</p>
+<p>Controller: Arduino Uno</p>
+<p>Power: Low Voltage DC</p>
+<p>Purpose: Water conservation and plant care</p>
+</div>
+</div>
+
+<footer>
+Smart Plant Protector | Student Innovation Project
+</footer>
+
 <script>
-function water() {
-document.getElementById("moisture").innerText = "75%";
-document.getElementById("status").innerText = "Soil is Moist";
+function water(){
+ document.getElementById("moisture").innerText="75%";
+ document.getElementById("plant").innerText="Moist";
+ document.getElementById("pump").innerText="ON (Demo)";
+ document.getElementById("pumpStatus").innerText="Demo watering active";
+ document.getElementById("message").innerText="Demo watering completed!";
+}
+function reset(){
+ document.getElementById("moisture").innerText="30%";
+ document.getElementById("plant").innerText="Dry";
+ document.getElementById("pump").innerText="OFF";
+ document.getElementById("pumpStatus").innerText="Pump is inactive";
+ document.getElementById("message").innerText="System Ready";
 }
 </script>
 </body>
 </html>
+
