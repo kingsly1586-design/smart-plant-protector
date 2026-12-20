@@ -4,130 +4,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Plant Protector</title>
+<title>Smart Plant Protector V3</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#edf5ef;
- color:#183d2b;
-}
-header{
- background:#14532d;
- color:white;
- padding:25px;
- text-align:center;
-}
-header h1{margin:0}
-.container{
- max-width:950px;
- margin:25px auto;
- padding:15px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:18px;
-}
-.card{
- background:white;
- padding:23px;
- border-radius:16px;
- box-shadow:0 3px 12px #0001;
-}
-.value{
- font-size:30px;
- font-weight:bold;
- color:#16834b;
-}
-button{
- border:0;
- padding:13px 20px;
- border-radius:9px;
- background:#16834b;
- color:white;
- cursor:pointer;
- margin:5px;
-}
-button.off{background:#64748b}
+body{margin:0;background:#edf4ef;color:#173c2b;font-family:Arial}
+header{background:#124d30;color:white;padding:25px;text-align:center}
+header h1{margin:0;font-size:28px}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:white;padding:22px;border-radius:15px;box-shadow:0 4px 15px #0001}
+.value{font-size:30px;font-weight:bold;color:#16834b;margin:12px 0}
+button{border:0;padding:12px 18px;border-radius:8px;background:#16834b;color:white;cursor:pointer;margin:5px}
+button.secondary{background:#64748b}
+button:disabled{opacity:.5}
+input{width:100%;accent-color:#16834b}
+.bar{height:13px;background:#dce9df;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:30%;background:#16834b;transition:.3s}
 .status{font-weight:bold;color:#16834b}
-footer{text-align:center;padding:20px;color:#557}
+.history{line-height:2}
+footer{text-align:center;padding:25px;color:#678}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🌱 Smart Plant Protector</h1>
-<p>IoT Based Smart Irrigation & Plant Monitoring</p>
+<p>Intelligent Irrigation & Plant Monitoring System</p>
 </header>
 
 <div class="container">
-<h2>Plant Monitoring Dashboard</h2>
+<h2>📊 Monitoring Dashboard</h2>
 
 <div class="grid">
 <div class="card">
 <h3>💧 Soil Moisture</h3>
 <div class="value" id="moisture">30%</div>
-<p>Demo sensor reading</p>
+<div class="bar"><div class="fill" id="bar"></div></div>
+<p id="soilStatus">Soil is Dry</p>
 </div>
 
 <div class="card">
 <h3>🌡️ Temperature</h3>
-<div class="value">28°C</div>
-<p>Sample reading</p>
+<div class="value" id="temp">28°C</div>
+<p>Demo sensor reading</p>
 </div>
 
 <div class="card">
-<h3>🌿 Plant Condition</h3>
-<div class="value" id="plant">Dry</div>
-<p>Based on demo moisture</p>
+<h3>💨 Humidity</h3>
+<div class="value" id="humidity">65%</div>
+<p>Demo sensor reading</p>
 </div>
 
 <div class="card">
 <h3>⚡ Water Pump</h3>
 <div class="value" id="pump">OFF</div>
-<p id="pumpStatus">Pump is inactive</p>
+<p id="pumpStatus">Pump inactive</p>
+</div>
+
+<div class="card">
+<h3>🌿 Plant Health</h3>
+<div class="value" id="health">Needs Water</div>
+<p id="healthInfo">Soil moisture is low</p>
+</div>
+
+<div class="card">
+<h3>🤖 Operating Mode</h3>
+<div class="value" id="mode">AUTO</div>
+<p>Automatic / Manual control</p>
 </div>
 </div>
 
-<div class="card" style="margin-top:20px;text-align:center">
-<h2>Control Panel</h2>
-<button onclick="water()">💧 Water Plant</button>
-<button class="off" onclick="reset()">Reset Demo</button>
+<div class="card" style="margin-top:20px">
+<h2>🎛️ Control Panel</h2>
+<button onclick="setMode('AUTO')">Automatic Mode</button>
+<button class="secondary" onclick="setMode('MANUAL')">Manual Mode</button>
+<br>
+<button onclick="manualPump(true)" id="onBtn">Pump ON</button>
+<button class="secondary" onclick="manualPump(false)" id="offBtn">Pump OFF</button>
 <p class="status" id="message">System Ready</p>
 </div>
 
 <div class="card" style="margin-top:20px">
-<h3>📊 System Information</h3>
-<p>Project: Smart Plant Protector</p>
-<p>Technology: IoT + Soil Moisture Sensor</p>
-<p>Controller: Arduino Uno</p>
-<p>Power: Low Voltage DC</p>
-<p>Purpose: Water conservation and plant care</p>
+<h2>🧪 Sensor Simulator</h2>
+<p>Adjust soil moisture to test automatic watering.</p>
+<input type="range" min="0" max="100" value="30"
+id="sensor" oninput="updateSensor(this.value)">
+<p>Simulated Moisture: <b id="sensorValue">30%</b></p>
+<button onclick="randomSensors()">Generate Sample Readings</button>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>📜 Activity History</h2>
+<div id="history" class="history">System initialized.</div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>ℹ️ Project Information</h2>
+<p><b>Project:</b> Smart Plant Protector</p>
+<p><b>Technology:</b> IoT and Automation</p>
+<p><b>Controller:</b> Arduino Uno</p>
+<p><b>Sensor:</b> Soil Moisture Sensor</p>
+<p><b>Purpose:</b> Water conservation and plant care.</p>
+<p><b>Innovation:</b> Reuse of electronic waste for smart irrigation.</p>
+<p><b>Note:</b> All readings on this website are simulated.</p>
 </div>
 </div>
 
-<footer>
-Smart Plant Protector | Student Innovation Project
-</footer>
+<footer>SMART PLANT PROTECTOR | VERSION 3.0</footer>
 
 <script>
-function water(){
- document.getElementById("moisture").innerText="75%";
- document.getElementById("plant").innerText="Moist";
- document.getElementById("pump").innerText="ON (Demo)";
- document.getElementById("pumpStatus").innerText="Demo watering active";
- document.getElementById("message").innerText="Demo watering completed!";
+let moisture=30;
+let mode="AUTO";
+let pump=false;
+
+function log(text){
+ let h=document.getElementById("history");
+ let time=new Date().toLocaleTimeString();
+ h.innerHTML="<div>"+time+" - "+text+"</div>"+h.innerHTML;
 }
-function reset(){
- document.getElementById("moisture").innerText="30%";
- document.getElementById("plant").innerText="Dry";
- document.getElementById("pump").innerText="OFF";
- document.getElementById("pumpStatus").innerText="Pump is inactive";
- document.getElementById("message").innerText="System Ready";
+
+function render(){
+ document.getElementById("moisture").innerText=moisture+"%";
+ document.getElementById("bar").style.width=moisture+"%";
+ document.getElementById("sensor").value=moisture;
+ document.getElementById("sensorValue").innerText=moisture+"%";
+ document.getElementById("mode").innerText=mode;
+ document.getElementById("pump").innerText=pump?"ON":"OFF";
+ document.getElementById("pumpStatus").innerText=pump?"Watering active (Demo)":"Pump inactive";
+
+ document.getElementById("soilStatus").innerText=
+ moisture<40?"Soil is Dry":moisture<70?"Soil is Moderate":"Soil is Moist";
+
+ document.getElementById("health").innerText=
+ moisture<40?"Needs Water":moisture<70?"Healthy":"Well Hydrated";
+
+ document.getElementById("healthInfo").innerText=
+ moisture<40?"Low moisture detected":"Moisture level is sufficient";
+
+ document.getElementById("onBtn").disabled=mode==="AUTO";
+ document.getElementById("offBtn").disabled=mode==="AUTO";
 }
+
+function updateSensor(v){
+ moisture=Number(v);
+ if(mode==="AUTO"){
+ let next=moisture<40;
+ if(next!==pump){
+ pump=next;
+ log(pump?"Automatic watering started":"Automatic watering stopped");
+ }
+ }
+ render();
+ document.getElementById("message").innerText=
+ mode==="AUTO"?"Automatic system monitoring":"Manual mode active";
+}
+
+function setMode(m){
+ mode=m;
+ if(mode==="AUTO"){
+ pump=moisture<40;
+ log("Automatic mode enabled");
+ }else{
+ log("Manual mode enabled");
+ }
+ render();
+ document.getElementById("message").innerText=mode+" mode selected";
+}
+
+function manualPump(state){
+ if(mode!=="MANUAL")return;
+ pump=state;
+ log(state?"Pump manually switched ON":"Pump manually switched OFF");
+ render();
+}
+
+function randomSensors(){
+ moisture=Math.floor(Math.random()*101);
+ document.getElementById("temp").innerText=
+ (24+Math.floor(Math.random()*9))+"°C";
+ document.getElementById("humidity").innerText=
+ (45+Math.floor(Math.random()*41))+"%";
+ updateSensor(moisture);
+ log("New simulated sensor readings generated");
+}
+
+render();
 </script>
 </body>
 </html>
+
 
